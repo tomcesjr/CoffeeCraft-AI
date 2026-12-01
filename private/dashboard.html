@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,12 +14,12 @@
     <header>
         <h1>☕ CoffeeCraft AI</h1>
 
-        <nav>
-            <a href="/">Home</a>
-            <button id="logoutBtn" type="button">
-                Logout
-            </button>
-        </nav>
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/favorites">Favorites</a>
+    <button id="logoutBtn" type="button">Logout</button>
+</nav>
     </header>
 
     <main class="coffee-dashboard">
@@ -41,6 +40,7 @@
                 </label>
                 <select id="temperature" required>
                     <option value="Hot">Hot</option>
+                    <option value="Medium">Medium (Warm)</option>
                     <option value="Iced">Iced</option>
                 </select>
 
@@ -48,6 +48,7 @@
                     Sweetness
                 </label>
                 <select id="sweetness" required>
+                    <option value="None">None (Unsweetened)</option>
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
@@ -67,6 +68,7 @@
                 </label>
                 <select id="milk" required>
                     <option value="Whole">Whole Milk</option>
+                    <option value="Half & Half">Half &amp; Half</option>
                     <option value="Oat">Oat Milk</option>
                     <option value="Almond">Almond Milk</option>
                     <option value="None">No Milk</option>
@@ -93,6 +95,18 @@
 
                 <h4>Why This Coffee?</h4>
                 <p id="coffeeReason"></p>
+
+
+<button id="saveFavoriteBtn" type="button">
+    ♡ Save to Favorites
+</button>
+
+<p id="saveMessage" role="status"></p>
+
+<a href="/favorites" class="favorites-link">
+    View My Favorites
+</a>
+
             </article>
         </section>
 

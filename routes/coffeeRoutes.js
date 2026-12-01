@@ -91,11 +91,12 @@ router.post("/recommend", requireLogin, async (req, res) => {
 
         // Allowed preferences
         const allowed = {
-            temperature: ["Hot", "Iced"],
-            sweetness: ["Low", "Medium", "High"],
+            temperature: ["Hot", "Medium", "Iced"],
+            sweetness: ["None", "Low", "Medium", "High"],
             strength: ["Mild", "Medium", "Strong"],
-            milk: ["Whole", "Oat", "Almond", "None"]
+            milk: ["Whole", "Half & Half", "Oat", "Almond", "None"]
         };
+
 
         const preferences = {
             temperature,
@@ -143,6 +144,22 @@ Requirements:
 6. Provide ingredients as a list.
 7. Keep descriptions short and friendly.
 8. Do not invent exact caffeine or nutrition values.
+
+Temperature interpretation:
+- Hot: Serve the coffee hot.
+- Medium: Serve the coffee comfortably warm, not piping hot.
+- Iced: Serve the coffee cold with ice.
+
+Sweetness interpretation:
+- None: Do not add sugar, syrup, or other sweeteners.
+- Low: Use minimal sweetness.
+- Medium: Use moderate sweetness.
+- High: Make the drink noticeably sweet.
+
+Milk interpretation:
+- Half & Half: Use half-and-half dairy cream.
+- None: Do not include milk or cream.
+
 
 Return the following fields:
 name, description, ingredients, reason.
