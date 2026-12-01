@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Favorites - CoffeeCraft AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/favorites.js" defer></script>
+
+</head>
+<body>
+    <header>
+        <h1>☕ CoffeeCraft AI</h1>
+
+        <nav aria-label="Main Navigation">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/favorites" aria-current="page">Favorites</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <main class="favorites-page">
+        <section class="favorites-section">
+            <h2>My Favorite Coffees</h2>
+
+            <p> Your personal collection of AI-recommended coffee drinks.</p>
+
+            <a href="/dashboard" class="btn">+ Discover More Coffee</a>
+            </section>
+
+            <p id="favoritesStatus" role="status">
+                Loading favorites...
+            </p>
+
+            <section
+            id="favoritesList"
+            class="favorites-grid"
+            aria-label="Saved coffee recommendations">
+        </section>
+
+        </main>
+ <footer>
+        <p>&copy; 2026 CoffeeCraft AI</p>
+    </footer>
+
+</body>
+</html>

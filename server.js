@@ -6,25 +6,32 @@ const path = require("path");
 const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
 
+// Database connection
 const connectDB = require("./config/db");
+
+// API routes
 const authRoutes = require("./routes/authRoutes");
 const coffeeRoutes = require("./routes/coffeeRoutes");
-
+const favoritesRoutes = require("./routes/favoritesRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.disable("x-powered-by");
 
+// Render / production proxy configuration
 if (process.env.NODE_ENV === "production") {
     app.set("trust proxy", 1);
 }
 
-// Middleware
+// Parse incoming requests
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Sessions
+// ===================================
+// SESSION CONFIGURATION
+// ===================================
+
 app.use(session({
     name: "connect.sid",
     secret: process.env.SESSION_SECRET,
@@ -44,13 +51,21 @@ app.use(session({
     }
 }));
 
-// Authentication API
+// ===================================
+// API ROUTES
+// Sessions must be configured first
+// ===================================
+
 app.use("/api/auth", authRoutes);
 app.use("/api/coffee", coffeeRoutes);
+app.use("/api/favorites", favoritesRoutes);
 
-// Protected dashboard
+// ===================================
+// PROTECTED DASHBOARD
+// ===================================
+
 app.get("/dashboard", (req, res) => {
-    if (!req.session.userId) {
+    if (!req.session?.userId) {
         return res.redirect("/login.html");
     }
 
@@ -59,10 +74,30 @@ app.get("/dashboard", (req, res) => {
     );
 });
 
-// Public frontend
+// ===================================
+// PROTECTED FAVORITES PAGE
+// ===================================
+
+app.get("/favorites", (req, res) => {
+    if (!req.session?.userId) {
+        return res.redirect("/login.html");
+    }
+
+    res.sendFile(
+        path.join(__dirname, "private", "favorites.html")
+    );
+});
+
+// ===================================
+// PUBLIC FRONTEND
+// ===================================
+
 app.use(express.static(path.join(__dirname, "public")));
 
-// Health check
+// ===================================
+// HEALTH CHECK
+// ===================================
+
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
@@ -70,13 +105,26 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Start after MongoDB connects
-async function startServer() {
-    await connectDB();
+// ===================================
+// START SERVER
+// ===================================
 
-    app.listen(PORT, "0.0.0.0", () => {
-        console.log(`Server running on port ${PORT}`);
-    });
+async function startServer() {
+    try {
+        await connectDB();
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error(
+            "Server startup failed:",
+            error.message
+        );
+
+        process.exit(1);
+    }
 }
 
 startServer();

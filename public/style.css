@@ -241,3 +241,155 @@ nav span a {
         margin-right: 12px;
     }
 }
+
+/* Save to Favorites button */
+
+#saveFavoriteBtn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #9b4b4b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#saveFavoriteBtn:hover:not(:disabled) {
+    background: #793737;
+}
+
+#saveFavoriteBtn:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+#saveMessage {
+    color: #376d43;
+    font-weight: bold;
+}
+
+.favorites-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #875634;
+    font-weight: bold;
+}
+
+/* Favorites Page */
+
+.favorites-page {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.favorites-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.favorites-heading h2 {
+    font-size: 34px;
+    color: #4b2e20;
+}
+
+.favorites-heading .btn {
+    margin-top: 15px;
+}
+
+#favoritesStatus {
+    text-align: center;
+    margin: 25px 0;
+    color: #684027;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.favorite-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #875634;
+}
+
+.favorite-card h3 {
+    font-size: 23px;
+    color: #4b2e20;
+    margin-top: 0;
+}
+
+.favorite-card h4 {
+    margin-bottom: 8px;
+    color: #684027;
+}
+
+.favorite-card ul {
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.favorite-preferences {
+    padding: 12px;
+    background: #f8f1e8;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.delete-favorite {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #a63f3f;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.delete-favorite:hover {
+    background: #842e2e;
+}
+
+.delete-favorite:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header nav > a {
+    margin-left: 0;
+}
+
+@media (max-width: 600px) {
+    .favorites-page {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .favorites-heading h2 {
+        font-size: 27px;
+    }
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+nav span[hidden] {
+    display: none !important;
+}

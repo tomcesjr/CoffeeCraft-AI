@@ -1,3 +1,13 @@
+// Save Coffee to favorites
+let currentCoffee = null;
+let currentPreferences = null;
+
+const saveFavoriteBtn =
+    document.getElementById("saveFavoriteBtn");
+
+const saveMessage =
+    document.getElementById("saveMessage");
+
 
 // Dashboard elements
 const coffeeForm = document.getElementById("coffeeForm");
@@ -29,6 +39,12 @@ async function loadUser() {
 coffeeForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    currentCoffee = null;
+    currentPreferences = null;
+    saveFavoriteBtn.disabled = true;
+    saveFavoriteBtn.textContent = "♡ Save to Favorites";
+    saveMessage.textContent = "";
+
     const preferences = {
         temperature: document.getElementById("temperature").value,
         sweetness: document.getElementById("sweetness").value,
@@ -51,7 +67,27 @@ coffeeForm.addEventListener("submit", async (event) => {
             body: JSON.stringify(preferences)
         });
 
-        const data = await response.json();
+
+const contentType =
+    response.headers.get("content-type") || "";
+
+if (!contentType.includes("application/json")) {
+    const responseText = await response.text();
+
+    console.error("Favorites API error:", {
+        status: response.status,
+        url: response.url,
+        response: responseText.substring(0, 500)
+    });
+
+    throw new Error(
+        `Favorites API returned HTTP ${response.status} ` +
+        "instead of JSON. Check the browser console."
+    );
+}
+
+const data = await response.json();
+
 
         if (response.status === 401) {
             window.location.href = "/login.html";
@@ -65,6 +101,13 @@ coffeeForm.addEventListener("submit", async (event) => {
         }
 
         const coffee = data.recommendation;
+
+        currentCoffee = coffee;
+        currentPreferences = { ...preferences };
+
+        saveFavoriteBtn.disabled = false;
+        saveFavoriteBtn.textContent = "♡ Save to Favorites";
+        saveMessage.textContent = "";
 
         document.getElementById("coffeeName")
             .textContent = coffee.name;
@@ -114,3 +157,53 @@ document.getElementById("logoutBtn")
     });
 
 loadUser();
+
+
+saveFavoriteBtn.addEventListener("click", async () => {
+    if (!currentCoffee || !currentPreferences) {
+        saveMessage.textContent =
+            "Generate a recommendation first.";
+        return;
+    }
+
+    saveFavoriteBtn.disabled = true;
+    saveFavoriteBtn.textContent = "Saving...";
+
+    try {
+        const response = await fetch("/api/favorites", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                ...currentCoffee,
+                preferences: currentPreferences
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to save coffee."
+            );
+        }
+
+        saveMessage.textContent =
+            "♥ Coffee saved to your favorites!";
+
+        saveFavoriteBtn.textContent = "♥ Saved!";
+
+    } catch (error) {
+        saveMessage.textContent = error.message;
+
+        saveFavoriteBtn.disabled = false;
+        saveFavoriteBtn.textContent = "♡ Save to Favorites";
+    }
+});
